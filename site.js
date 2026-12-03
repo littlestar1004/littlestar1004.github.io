@@ -8,7 +8,7 @@ const LS = {
   mailOrderNo: "제2026-서울동대문-2059호", // 통신판매업 신고번호
   gameReg: "",                           // 게임제작업 등록번호 (선택)
   address: "서울특별시 동대문구 이문로 150", // 사업장 주소
-  formspreeId: ""                        // 1:1 문의 접수용 Formspree 폼 ID (예: "xyzabcde"). 비워 두면 메일 앱으로 보내져요.
+  formspreeId: "mljnrrzd"                     // 1:1 문의 접수용 Formspree 폼 ID (예: "xyzabcde"). 비워 두면 메일 앱으로 보내져요.
 };
 
 {
