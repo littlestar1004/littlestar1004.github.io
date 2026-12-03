@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>고객지원 · 1:1 문의 · 리틀스타</title>
+<meta name="description" content="리틀스타 게임 버그 제보, 결제·환불, 제휴 문의를 남겨 주세요.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23120e2a'/%3E%3Cpath d='M16 5l3 8 8 3-8 3-3 8-3-8-8-3 8-3z' fill='%23ffb4c8'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+<header id="nav" data-root="../" data-page="support" data-solid="1"></header>
+
+<section class="subhero">
+  <div class="wrap"><span class="eyebrow">SUPPORT</span><h1>고객지원</h1><p>버그 제보, 결제 문의, 제휴 제안 모두 환영해요. 보통 영업일 기준 2~3일 안에 이메일로 답장드려요.</p></div>
+</section>
+
+<main class="band board-band">
+  <div class="wrap support-grid">
+    <section class="qform-wrap" aria-labelledby="form-h">
+      <h2 id="form-h">1:1 문의하기</h2>
+      <form id="qform" class="qform" novalidate>
+        <div class="row2">
+          <label><span class="lb">문의 유형 <em>*</em></span>
+            <select name="유형" required>
+              <option value="">선택해 주세요</option>
+              <option>버그·오류 제보</option><option>결제·환불</option><option>게임 이용 문의</option><option>제안·의견</option><option>제휴·비즈니스</option><option>기타</option>
+            </select></label>
+          <label><span class="lb">게임 <em>*</em></span>
+            <select name="게임" required>
+              <option value="">선택해 주세요</option>
+              <option>판타지 랜덤디펜스</option><option>보석타워 디펜스</option><option>이세계 체납징수관</option><option>게임과 관련 없음</option>
+            </select></label>
+        </div>
+        <label><span class="lb">답변 받을 이메일 <em>*</em></span>
+          <input type="email" name="email" required autocomplete="email" placeholder="you@example.com"></label>
+        <div class="row2">
+          <label><span class="lb">기기 모델 <span class="opt">선택</span></span>
+            <input name="기기" placeholder="예: 갤럭시 S24, 갤럭시 탭 S9"></label>
+          <label><span class="lb">주문번호 <span class="opt">결제 문의 시</span></span>
+            <input name="주문번호" placeholder="GPA.0000-0000-0000-00000"></label>
+        </div>
+        <label><span class="lb">제목 <em>*</em></span>
+          <input name="제목" required maxlength="80" placeholder="문의 제목"></label>
+        <label><span class="lb">내용 <em>*</em></span>
+          <textarea name="내용" required rows="8" maxlength="3000" placeholder="어떤 상황에서 문제가 생겼는지 자세히 적어 주시면 더 빨리 도와드릴 수 있어요."></textarea></label>
+        <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+        <div class="consent">
+          <p><b>개인정보 수집·이용 동의</b> (필수)</p>
+          <table>
+            <tr><th>수집 항목</th><td>이메일, 문의 내용(기기 모델·주문번호를 적은 경우 포함)</td></tr>
+            <tr><th>목적</th><td>문의 확인 및 답변</td></tr>
+            <tr><th>보유 기간</th><td>답변 완료 후 1년간 보관 후 파기 (관련 법령에 따라 보관이 필요한 경우 그 기간)</td></tr>
+            <tr><th>처리 위탁·국외 이전</th><td>Formspree, Inc.(미국) — 문의 접수 및 메일 전달, 문의 제출 시 전송</td></tr>
+          </table>
+          <p class="opt">동의하지 않을 수 있으며, 이 경우 문의 양식 대신 <a data-email href="mailto:fifo@kakao.com">fifo@kakao.com</a>으로 직접 메일을 보내 주세요.</p>
+          <label class="check"><input type="checkbox" name="동의" value="동의함" required> 위 내용을 확인했고 동의해요.</label>
+        </div>
+
+        <p class="ferr" id="ferr" role="alert" hidden></p>
+        <button class="btn" type="submit" id="fsend">문의 보내기</button>
+      </form>
+      <div class="sent" id="sent" hidden>
+        <b>문의가 접수됐어요 ✨</b>
+        <p>남겨 주신 이메일로 영업일 기준 2~3일 안에 답장드릴게요. 메일이 보이지 않으면 스팸함도 확인해 주세요.</p>
+        <button class="btn line" type="button" id="again">새 문의 작성</button>
+      </div>
+    </section>
+
+    <aside class="faq" aria-labelledby="faq-h">
+      <h2 id="faq-h">자주 묻는 질문</h2>
+      <details><summary>인앱 결제 환불은 어떻게 하나요?</summary><p>인앱 결제는 Google Play에서 처리돼요. Google Play 앱 → 프로필 → 결제 및 구독 → 예산 및 기록에서 먼저 환불을 요청해 주세요. 해결되지 않으면 주문번호(GPA로 시작)와 함께 문의를 남겨 주세요.</p></details>
+      <details><summary>결제했는데 아이템이 들어오지 않았어요.</summary><p>게임을 완전히 종료했다가 다시 실행하면 대부분 바로 지급돼요. 그래도 들어오지 않으면 주문번호와 기기 모델을 적어 문의해 주세요.</p></details>
+      <details><summary>폰을 바꾸면 진행 상황이 사라지나요?</summary><p>게임마다 달라요. 진행 데이터가 기기 안에만 저장되는 게임은 앱을 지우거나 기기를 바꾸면 이어서 할 수 없어요. 자세한 내용은 각 게임의 개인정보처리방침에서 확인할 수 있어요.</p></details>
+      <details><summary>버그를 제보하고 싶어요.</summary><p>문의 유형에서 ‘버그·오류 제보’를 고르고, 기기 모델과 문제가 생긴 스테이지·화면을 적어 주세요. 캡처나 영상이 있다면 답장 메일로 보내 주셔도 좋아요.</p></details>
+      <div class="faq-more">
+        <a href="../notice/">공지사항 보기 →</a>
+        <span>이메일 직접 문의 <a data-email href="mailto:fifo@kakao.com">fifo@kakao.com</a></span>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer id="footer" data-root="../"></footer>
+<script src="../site.js"></script>
+<script>
+{
+  const form = document.getElementById('qform'), err = document.getElementById('ferr'), send = document.getElementById('fsend');
+  const show = m => { err.textContent = m; err.hidden = !m };
+  form.addEventListener('submit', async e => {
+    e.preventDefault(); show('');
+    const bad = [...form.querySelectorAll('[required]')].find(el => el.type === 'checkbox' ? !el.checked : !el.value.trim() || !el.checkValidity());
+    if (bad) {
+      const name = bad.closest('label')?.querySelector('.lb')?.firstChild.textContent.trim() || '항목';
+      show(bad.type === 'checkbox' ? '개인정보 수집·이용에 동의해 주세요.' : bad.type === 'email' && bad.value ? '이메일 주소를 다시 확인해 주세요.' : `‘${name}’을(를) 입력해 주세요.`);
+      bad.focus(); return;
+    }
+    const fd = new FormData(form);
+    if (fd.get('_gotcha')) return;
+    fd.append('_subject', `[리틀스타 문의] [${fd.get('유형')}] ${fd.get('제목')}`);
+
+    if (!LS.formspreeId) {   // 접수 서비스 연결 전에는 메일 앱으로 보냄
+      const body = ['유형', '게임', 'email', '기기', '주문번호', '내용'].map(k => `${k === 'email' ? '답변 이메일' : k}: ${fd.get(k) || '-'}`).join('\n');
+      location.href = `mailto:${LS.email}?subject=${encodeURIComponent(fd.get('_subject'))}&body=${encodeURIComponent(body)}`;
+      return;
+    }
+    send.disabled = true; send.textContent = '보내는 중…';
+    try {
+      const r = await fetch('https://formspree.io/f/' + LS.formspreeId, { method: 'POST', body: fd, headers: { Accept: 'application/json' } });
+      if (!r.ok) throw new Error(r.status);
+      form.hidden = true; document.getElementById('sent').hidden = false; form.reset();
+    } catch {
+      show(`보내지 못했어요. 잠시 후 다시 시도하거나 ${LS.email}로 메일을 보내 주세요.`);
+    } finally { send.disabled = false; send.textContent = '문의 보내기' }
+  });
+  document.getElementById('again').addEventListener('click', () => { form.hidden = false; document.getElementById('sent').hidden = true });
+  // 링크로 유형 미리 선택: support/?type=결제·환불
+  const t = new URLSearchParams(location.search).get('type');
+  if (t) { const s = form.elements['유형']; if ([...s.options].some(o => o.value === t)) s.value = t }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>공지사항 · 리틀스타</title>
+<meta name="description" content="리틀스타 게임 출시, 업데이트, 점검 소식을 알려 드려요.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23120e2a'/%3E%3Cpath d='M16 5l3 8 8 3-8 3-3 8-3-8-8-3 8-3z' fill='%23ffb4c8'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+<header id="nav" data-root="../" data-page="notice" data-solid="1"></header>
+
+<section class="subhero">
+  <div class="wrap"><span class="eyebrow">NOTICE</span><h1>공지사항</h1><p>게임 출시, 업데이트, 점검 소식을 가장 먼저 알려 드려요.</p></div>
+</section>
+
+<main class="band board-band">
+  <div class="wrap board">
+    <div id="list-view">
+      <div class="board-tools">
+        <div class="chips" role="tablist" aria-label="분류" id="chips"></div>
+        <label class="search"><span class="sr">공지 검색</span><input id="q" type="search" placeholder="제목 검색"></label>
+      </div>
+      <ul class="nlist" id="nlist"></ul>
+      <p class="empty" id="empty" hidden>조건에 맞는 공지가 없어요.</p>
+    </div>
+
+    <article class="ndetail" id="detail-view" hidden>
+      <a class="back" href="./">← 목록으로</a>
+      <header><span class="ncat" id="d-cat"></span><h2 id="d-title"></h2><time id="d-date"></time></header>
+      <div class="nbody" id="d-body"></div>
+      <nav class="pager" id="d-pager" aria-label="이전·다음 공지"></nav>
+    </article>
+  </div>
+</main>
+
+<footer id="footer" data-root="../"></footer>
+<script src="notices.js"></script>
+<script src="../site.js"></script>
+<script>
+{
+  const all = [...(window.NOTICES || [])].sort((a, b) => b.date.localeCompare(a.date) || b.id - a.id);
+  const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  const fmt = d => d.replaceAll('-', '.');
+  const isNew = d => (Date.now() - new Date(d + 'T00:00:00+09:00')) < 7 * 864e5;
+  const id = Number(new URLSearchParams(location.search).get('n'));
+
+  if (id && all.some(n => n.id === id)) {
+    const i = all.findIndex(n => n.id === id), n = all[i];
+    document.getElementById('list-view').hidden = true;
+    document.getElementById('detail-view').hidden = false;
+    document.title = n.title + ' · 리틀스타 공지사항';
+    document.getElementById('d-cat').textContent = n.cat;
+    document.getElementById('d-title').textContent = n.title;
+    const t = document.getElementById('d-date'); t.textContent = fmt(n.date); t.dateTime = n.date;
+    document.getElementById('d-body').innerHTML = n.body;   // 본문은 운영자가 notices.js에 직접 쓰는 내용
+    const prev = all[i + 1], next = all[i - 1];
+    document.getElementById('d-pager').innerHTML =
+      (next ? `<a href="?n=${next.id}"><small>다음 글</small>${esc(next.title)}</a>` : '<span></span>') +
+      (prev ? `<a href="?n=${prev.id}" class="r"><small>이전 글</small>${esc(prev.title)}</a>` : '<span></span>');
+  } else {
+    const cats = ['전체', ...new Set(all.map(n => n.cat))];
+    let cat = '전체', q = '';
+    const chips = document.getElementById('chips');
+    chips.innerHTML = cats.map(c => `<button role="tab" aria-selected="${c === cat}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
+    const render = () => {
+      const rows = all.filter(n => (cat === '전체' || n.cat === cat) && n.title.toLowerCase().includes(q))
+        .sort((a, b) => (b.pin ? 1 : 0) - (a.pin ? 1 : 0));
+      document.getElementById('nlist').innerHTML = rows.map(n => `<li${n.pin ? ' class="pin"' : ''}><a href="?n=${n.id}">
+        <span class="ncat">${n.pin ? '📌 ' : ''}${esc(n.cat)}</span>
+        <span class="nt">${esc(n.title)}${isNew(n.date) ? ' <i class="new">N</i>' : ''}</span>
+        <time datetime="${n.date}">${fmt(n.date)}</time></a></li>`).join('');
+      document.getElementById('empty').hidden = rows.length > 0;
+    };
+    chips.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      cat = b.dataset.c; chips.querySelectorAll('button').forEach(x => x.setAttribute('aria-selected', x === b)); render();
+    });
+    document.getElementById('q').addEventListener('input', e => { q = e.target.value.trim().toLowerCase(); render() });
+    render();
+  }
+}
+</script>
+</body>
+</html>

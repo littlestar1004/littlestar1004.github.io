@@ -7,7 +7,8 @@ const LS = {
   bizNo: "364-18-02514",                 // 사업자등록번호
   mailOrderNo: "제2026-서울동대문-2059호", // 통신판매업 신고번호
   gameReg: "",                           // 게임제작업 등록번호 (선택)
-  address: "서울특별시 동대문구 이문로 150" // 사업장 주소
+  address: "서울특별시 동대문구 이문로 150", // 사업장 주소
+  formspreeId: ""                        // 1:1 문의 접수용 Formspree 폼 ID (예: "xyzabcde"). 비워 두면 메일 앱으로 보내져요.
 };
 
 {
@@ -18,7 +19,7 @@ const LS = {
   const nav = document.getElementById('nav');
   if (nav) {
     const r = nav.dataset.root || '', page = nav.dataset.page || '';
-    const items = [['games', '게임', r + 'index.html#games'], ['news', '소식', r + 'index.html#news'], ['studio', '스튜디오', r + 'index.html#studio'], ['support', '고객지원', r + 'index.html#support']];
+    const items = [['games', '게임', r + 'index.html#games'], ['notice', '공지사항', r + 'notice/'], ['studio', '스튜디오', r + 'index.html#studio'], ['support', '고객지원', r + 'support/']];
     nav.className = 'nav' + (nav.dataset.solid ? ' always' : '');
     nav.innerHTML = `<div class="wrap"><a class="logo" href="${r}index.html">${STAR}리틀스타</a>
       <button class="menu-btn" aria-label="메뉴 열기" aria-expanded="false">☰</button>
@@ -39,6 +40,7 @@ const LS = {
     f.innerHTML = `<div class="wrap">
       <div><a class="logo" href="${r}index.html">${STAR}리틀스타</a><div class="biz">${biz}</div></div>
       <div><h4>게임</h4><nav><a href="${r}games/fantasy.html">판타지 랜덤디펜스</a><a href="${r}index.html#gemtd">보석타워 디펜스</a><a href="${r}index.html#isekai">이세계 체납징수관</a></nav></div>
+      <div><h4>고객지원</h4><nav><a href="${r}notice/">공지사항</a><a href="${r}support/">1:1 문의</a><a href="mailto:${esc(LS.email)}">${esc(LS.email)}</a></nav></div>
       <div><h4>정책</h4><nav><a href="${r}privacy/fantasy.html">판타지 랜덤디펜스 개인정보처리방침</a><a href="${r}privacy/gemtd.html">보석타워 디펜스 개인정보처리방침</a><a href="${r}privacy/isekai.html">이세계 체납징수관 개인정보처리방침</a></nav></div>
       <p class="copy">© ${new Date().getFullYear()} ${esc(LS.company)}. All rights reserved. 게임 이미지와 영상의 저작권은 리틀스타에 있어요.</p></div>`;
   }
