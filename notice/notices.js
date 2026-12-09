@@ -6,6 +6,18 @@
    body  : 문단은 <p>…</p>, 목록은 <ul><li>…</li></ul> 처럼 적어 주세요. */
 window.NOTICES = [
   {
+    id: 4,
+    date: "2026-12-09",
+    cat: "공지",
+    pin: true,
+    title: "판타지 랜덤디펜스 구글 플레이 정식 출시",
+    body: `<p>판타지 랜덤디펜스가 구글 플레이에 정식 출시됐어요. 비공개 테스트에 참여해 주신 모든 분께 감사드려요.</p>
+<ul>
+<li><a href="https://play.google.com/store/apps/details?id=kr.fantasy.randomdefense" target="_blank" rel="noopener">Google Play에서 받기</a></li>
+<li>버그 제보와 문의는 상단 메뉴의 <b>고객지원</b>으로 남겨 주세요.</li>
+</ul>`
+  },
+  {
     id: 3,
     date: "2026-12-03",
     cat: "공지",
