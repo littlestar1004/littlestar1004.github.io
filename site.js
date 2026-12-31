@@ -39,9 +39,9 @@ const LS = {
       .filter(([, v]) => v).map(([k, v]) => `<span>${esc(k)} ${esc(v)}</span>`).join('');
     f.innerHTML = `<div class="wrap">
       <div><a class="logo" href="${r}index.html">${STAR}리틀스타</a><div class="biz">${biz}</div></div>
-      <div><h4>게임</h4><nav><a href="${r}games/fantasy.html">판타지 랜덤디펜스</a><a href="${r}index.html#gemtd">보석타워 디펜스</a><a href="${r}index.html#isekai">이세계 체납징수관</a></nav></div>
+      <div><h4>게임·앱</h4><nav><a href="${r}games/fantasy.html">판타지 랜덤디펜스</a><a href="${r}index.html#gemtd">보석타워 디펜스</a><a href="${r}index.html#hamster">햄스터 목숨은 9개</a><a href="${r}index.html#era">시대 서바이버</a><a href="${r}index.html#wingbot">유아 학습앱 with 윙봇</a><a href="${r}index.html#isekai">이세계 체납징수관</a></nav></div>
       <div><h4>고객지원</h4><nav><a href="${r}notice/">공지사항</a><a href="${r}support/">1:1 문의</a><a href="mailto:${esc(LS.email)}">${esc(LS.email)}</a></nav></div>
-      <div><h4>정책</h4><nav><a href="${r}privacy/fantasy.html">판타지 랜덤디펜스 개인정보처리방침</a><a href="${r}privacy/gemtd.html">보석타워 디펜스 개인정보처리방침</a><a href="${r}privacy/isekai.html">이세계 체납징수관 개인정보처리방침</a></nav></div>
+      <div><h4>정책</h4><nav><a href="${r}privacy/fantasy.html">판타지 랜덤디펜스 개인정보처리방침</a><a href="${r}privacy/gemtd.html">보석타워 디펜스 개인정보처리방침</a><a href="${r}privacy/hamster9.html">햄스터 목숨은 9개 개인정보처리방침</a><a href="${r}privacy/era.html">시대 서바이버 개인정보처리방침</a><a href="${r}privacy/wingbot.html">유아 학습앱 with 윙봇 개인정보처리방침</a><a href="${r}privacy/isekai.html">이세계 체납징수관 개인정보처리방침</a></nav></div>
       <p class="copy">© ${new Date().getFullYear()} ${esc(LS.company)}. All rights reserved. 게임 이미지와 영상의 저작권은 리틀스타에 있어요.</p></div>`;
   }
   for (const el of document.querySelectorAll('[data-email]')) { el.textContent = LS.email; if (el.tagName === 'A') el.href = 'mailto:' + LS.email }

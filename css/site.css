@@ -90,6 +90,12 @@ a{color:inherit}img,video{max-width:100%;display:block}
 .gcard p{margin:8px 0 12px;color:var(--sub);font-size:15px}
 .gcard .meta{display:flex;gap:6px;flex-wrap:wrap}
 .gcard .more{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:14px;margin-top:4px;font-weight:700;font-size:15px}
+.gcard .cover .badge{background:#120e2ad9}
+.badge.test{color:#9fd4ff}
+.gcard .more{gap:12px}
+.gcard .more .get{color:var(--ink);text-decoration:none;border-bottom:2px solid var(--star)}
+.gcard .more .priv{font-weight:500;font-size:14px;color:var(--sub)}
+.news p a{color:var(--ink);font-weight:700}
 .cv1{background:radial-gradient(120% 90% at 50% 100%,#ffe3f1 0%,#d9c9ff 60%,#b9a2f5 100%)}
 .cv3{background:radial-gradient(110% 90% at 30% 100%,#5a1730 0%,#2a0f24 55%,#140a1c 100%)}
 .cv3 .boss{position:absolute;right:-4%;bottom:0;height:64%;width:auto;filter:drop-shadow(0 10px 20px #0008)}
@@ -230,7 +236,6 @@ footer .copy{grid-column:1/-1;border-top:1px solid #ffffff14;padding-top:18px;co
 /* 반응형 */
 @media(max-width:960px){
  .games,.news,.support{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
- .games .gcard:first-child{grid-column:1/-1}
  .feat,.studio .grid{grid-template-columns:minmax(0,1fr)}
  footer .wrap{grid-template-columns:repeat(3,minmax(0,1fr))}footer .wrap>div:first-child{grid-column:1/-1}
 }
