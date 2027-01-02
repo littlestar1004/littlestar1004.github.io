@@ -93,6 +93,8 @@ a{color:inherit}img,video{max-width:100%;display:block}
 .gcard .cover .badge{background:#120e2ad9}
 .badge.test{color:#9fd4ff}
 .gcard .more{gap:12px}
+.gcard:not(.wide) .body{grid-template-rows:1fr auto}
+.gcard .page{display:inline-block;margin-top:12px;font-weight:700;font-size:14px;color:var(--ink)}
 .gcard.wide{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
 .gcard.wide .cover{aspect-ratio:16/10}
 .gcard.wide .body{padding:clamp(22px,3vw,40px);align-content:center}
